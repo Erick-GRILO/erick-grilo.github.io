@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erick Grilo · Portfólio de Projetos</title>
+<meta name="description" content="Portfólio de projetos mecânicos de Erick Grilo: máquinas e equipamentos para viveiros, linhas de processo e logística interna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1a1f26; --text:#3a434e; --muted:#6b7480; --accent:#1d4a72; --rule:#e3e7ec; --bg:#ffffff; --soft:#f5f7f9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 16px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header { border-bottom: 1px solid var(--rule); }
+  .hero { padding-top: 56px; padding-bottom: 40px; }
+  h1 { font-size: clamp(32px, 5vw, 46px); font-weight: 700; color: var(--ink); letter-spacing: 1.5px; line-height: 1.1; }
+  .role { font-size: 18px; color: var(--accent); font-weight: 500; margin-top: 6px; }
+  .intro { max-width: 760px; margin-top: 18px; font-size: 16.5px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 15px; color: var(--muted); }
+  .contact a { color: var(--ink); font-weight: 500; }
+
+  .scope { background: var(--soft); border-bottom: 1px solid var(--rule); }
+  .scope .wrap { padding-top: 26px; padding-bottom: 26px; }
+  .scope h2 { font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { background: #fff; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--ink); }
+
+  main { padding: 48px 0 24px; }
+  .section-title { font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 22px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .card { border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+  .card.wide { grid-column: 1 / -1; }
+  .media { background: #f2f4f6; display: grid; gap: 2px; }
+  .media.two { grid-template-columns: 1fr 1fr; }
+  .media.gallery { grid-template-columns: 1fr 1fr 1fr; }
+  .media.gallery .main { grid-column: 1 / -1; }
+  .card.wide .media.gallery img { height: 170px; }
+  .card.wide .media.gallery .main img { height: 440px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .media button { border: 0; padding: 0; background: none; cursor: zoom-in; display: block; }
+  .media img { width: 100%; height: 280px; object-fit: cover; display: block; transition: opacity .2s; }
+  .card.wide .media img { height: 420px; }
+  .media img.contain { object-fit: contain; background: #fff; }
+  .media button:hover img { opacity: .9; }
+  .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .tag { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; }
+  .card h3 { font-size: 19px; color: var(--ink); font-weight: 600; margin: 4px 0 8px; }
+  .card p { font-size: 15px; }
+  .card .did { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .card .did b { color: var(--ink); font-weight: 600; }
+  .links { margin-top: auto; padding-top: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--accent); border: 1px solid #c9d6e3; border-radius: 6px; padding: 7px 14px; }
+  .btn:hover { background: #eef3f8; text-decoration: none; }
+  .btn svg { width: 14px; height: 14px; }
+
+  footer { border-top: 1px solid var(--rule); margin-top: 40px; }
+  footer .wrap { padding: 28px 24px 40px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15, 20, 26, .92); display: none; align-items: center; justify-content: center; z-index: 10; padding: 24px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 4px; background: #fff; }
+
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; gap: 24px; }
+    .media img, .card.wide .media img, .card.wide .media.gallery .main img { height: 220px; }
+    .card.wide .media.gallery img { height: 90px; }
+    .hero { padding-top: 40px; padding-bottom: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <h1>ERICK GRILO</h1>
+    <div class="role">Engenharia Mecânica · Projetos e Desenvolvimento de Produto</div>
+    <p class="intro">Seleção de máquinas e equipamentos desenvolvidos sob medida na Zanatta Estufas, para viveiros de mudas, linhas de processo e logística interna. Atuação do levantamento de necessidades do cliente à entrega técnica: concepção, modelagem 3D, dimensionamento, detalhamento, listas de materiais, orçamento e acompanhamento da fabricação e montagem.</p>
+    <div class="contact">
+      <span>(19) 98292-4817</span>
+      <a href="mailto:erick.grilo2003@gmail.com">erick.grilo2003@gmail.com</a>
+      <span>Artur Nogueira – SP</span>
+    </div>
+  </div>
+</header>
+
+<section class="scope">
+  <div class="wrap">
+    <h2>Ferramentas e áreas</h2>
+    <div class="chips">
+      <span>AutoCAD 3D</span><span>SolidWorks</span><span>SigmaNEST</span>
+      <span>Dimensionamento mecânico</span><span>Transmissões e acionamentos</span>
+      <span>Estruturas e perfis de alumínio</span><span>Pneumática</span>
+      <span>Layout industrial</span><span>Manuais técnicos</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <h2 class="section-title">Projetos</h2>
+    <div class="grid">
+
+      <article class="card wide">
+        <div class="media gallery">
+          <button class="main" data-full="img/linha-geral.jpg"><img src="img/linha-geral.jpg" alt="Vista geral da linha de plantio completa" loading="lazy"></button>
+          <button data-full="img/linha-lavagem.jpg"><img src="img/linha-lavagem.jpg" alt="Linha de lavagem de tubetes" loading="lazy"></button>
+          <button data-full="img/linha-enchimento.jpg"><img src="img/linha-enchimento.jpg" alt="Enchimento de bandejas e tubetes" loading="lazy"></button>
+          <button data-full="img/linha-misturador.jpg"><img src="img/linha-misturador.jpg" alt="Misturador de substrato e esteiras" loading="lazy"></button>
+        </div>
+        <div class="body">
+          <span class="tag">Projeto em destaque · Linha de processo</span>
+          <h3>Linha de Plantio Completa</h3>
+          <p>Linha para produção de mudas que une a lavagem de tubetes e o enchimento de bandejas: lavagem e distribuição dos tubetes, desinfecção, mistura e enchimento de substrato, perfuração e estaqueamento, com comando por painéis e IHM.</p>
+          <p class="did"><b>Atuação:</b> projeto e integração da linha, acompanhamento da fabricação e da montagem e elaboração do manual de operação e manutenção (64 páginas).</p>
+          <div class="links">
+            <a class="btn" href="https://drive.google.com/file/d/1VrmWoscfy1VlKVSFw-kKpCPEDRYZp7rH/view" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Vídeo da linha</a>
+            <a class="btn" href="https://drive.google.com/file/d/17oiL5wCt2RNgrh41Kh07rcgXsgrGME74/view" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Vídeo da lavagem</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media">
+          <button data-full="img/esteira.jpg"><img src="img/esteira.jpg" class="contain" alt="Esteira transportadora móvel em SolidWorks" loading="lazy"></button>
+        </div>
+        <div class="body">
+          <span class="tag">Movimentação</span>
+          <h3>Esteira Transportadora Móvel</h3>
+          <p>Esteira inclinada sobre rodas para transporte de bandejas de mudas, com acionamento por motorredutor e estrutura tubular.</p>
+          <p class="did"><b>Atuação:</b> modelagem em SolidWorks, dimensionamento do acionamento e detalhamento para fabricação.</p>
+          <div class="links"><a class="btn" href="https://drive.google.com/file/d/1A_iwCseGOApNgb-W1588ouMIEPe8gXoe/view" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Ver vídeo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media">
+          <button data-full="img/carrinho.jpg"><img src="img/carrinho.jpg" alt="Carrinho de transporte galvanizado" loading="lazy"></button>
+        </div>
+        <div class="body">
+          <span class="tag">Logística interna</span>
+          <h3>Carrinho de Transporte</h3>
+          <p>Carrinho galvanizado com rodas pneumáticas para movimentação interna de bandejas e materiais no viveiro.</p>
+          <p class="did"><b>Atuação:</b> projeto, detalhamento, lista de materiais e acompanhamento da fabricação.</p>
+          <div class="links"><a class="btn" href="https://drive.google.com/file/d/1L8WZsReA3rQ23bJ5_wd9KT0V0C3dmZbF/view" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Ver vídeo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media two">
+          <button data-full="img/mesa-cuica-3d.jpg"><img src="img/mesa-cuica-3d.jpg" alt="Mesas com cuíca em 3D" loading="lazy"></button>
+          <button data-full="img/mesa-cuica.jpg"><img src="img/mesa-cuica.jpg" alt="Mesa com cuíca instalada no cliente" loading="lazy"></button>
+        </div>
+        <div class="body">
+          <span class="tag">Logística interna</span>
+          <h3>Mesa com Cuíca</h3>
+          <p>Mesas de rolagem em perfil de alumínio com elevação pneumática por cuícas, para movimentação de bandejas. Do projeto 3D à instalação no cliente.</p>
+          <p class="did"><b>Atuação:</b> projeto, especificação dos componentes pneumáticos e supervisão da montagem em campo.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media">
+          <button data-full="img/mesa-alavanca.jpg"><img src="img/mesa-alavanca.jpg" class="contain" alt="Mesa com alavanca em 3D" loading="lazy"></button>
+        </div>
+        <div class="body">
+          <span class="tag">Logística interna</span>
+          <h3>Mesa com Alavanca</h3>
+          <p>Mesa de rolagem com elevação mecânica acionada por alavanca e cremalheira, sem necessidade de ar comprimido.</p>
+          <p class="did"><b>Atuação:</b> concepção do mecanismo, modelagem 3D e detalhamento.</p>
+          <div class="links"><a class="btn" href="https://drive.google.com/file/d/1xlkipsv01FduYvKYm_quZ485Bno747P9/view" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Ver vídeo</a></div>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <div class="media">
+          <button data-full="img/flow-rack.jpg"><img src="img/flow-rack.jpg" alt="Flow rack em perfil de alumínio" loading="lazy"></button>
+        </div>
+        <div class="body">
+          <span class="tag">Logística interna</span>
+          <h3>Flow Rack</h3>
+          <p>Estruturas de trilhos com roldanas em perfil de alumínio para movimentação de bandejas entre setores.</p>
+          <p class="did"><b>Atuação:</b> projeto modular das estruturas, detalhamento e lista de materiais.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Erick Grilo · Engenharia Mecânica</span>
+    <span>Imagens: modelos 3D e fotos de projetos desenvolvidos e entregues.</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('[data-full]').forEach(b => b.addEventListener('click', () => {
+    lbImg.src = b.dataset.full; lbImg.alt = b.querySelector('img').alt; lb.classList.add('open');
+  }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
